@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Flow Simulator - Professional Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    </head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <div class="header-content">
+                <img src="logo.svg" alt="University Logo" class="university-logo">
+                <div class="header-text"> 
+                    <h1>Interactive Git Flow Simulator</h1>
+                    <p>Roberto Córdoba García IDGSBIS92N.</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-content-wrapper">
+            <aside id="controls" class="control-panel panel">
+                <h3>Simulation Controls</h3>
+                <button id="btnInit" class="control-button">1. Initialize Repository (`main`)</button>
+                <button id="btnDevelop" class="control-button">2. Create `develop` Branch</button>
+                <button id="btnFeatureLogin" class="control-button">3. Start `feature/add-login`</button>
+                <button id="btnMergeLogin" class="control-button">4. Merge `feature/add-login`</button>
+                <button id="btnFeatureStyle" class="control-button">5. Start `feature/style-homepage`</button>
+                <button id="btnHotfix" class="control-button">6. Create `hotfix/critical-bug`</button>
+                <button id="btnMergeHotfix" class="control-button">7. Merge `hotfix`</button>
+                <button id="btnReset" class="control-button reset-button">Reset Simulation</button>
+            </aside>
+
+            <section id="graph-area" class="panel">
+                <h2>Git Branch Visualization</h2>
+                <div class="graph-container">
+                    <svg id="git-graph"></svg>
+                </div>
+            </section>
+        </div>
+
+        <section class="explanation-grid">
+            <h2 class="grid-title">Understanding Git Branches</h2>
+            
+            <div id="main-explanation" class="explanation-card card-main">
+                <h3>The `main` Branch</h3>
+                <p><strong>Definition:</strong> The <code>main</code> branch is the definitive source of truth for the project. It represents the official, production-ready version of the code that is stable, tested, and has been released to users.</p>
+                <p><strong>Function:</strong> Its primary function is to be <strong>deployable at all times</strong>. Code is never written directly on <code>main</code>. Instead, <code>main</code> only receives updates from two sources: the <code>develop</code> branch (for planned new releases) or a <code>hotfix</code> branch (for urgent production bugs). Every commit on <code>main</code> signifies a new, stable version, often tagged with a version number (e.g., v1.0, v1.1).</p>
+            </div>
+            
+            <div id="develop-explanation" class="explanation-card card-develop">
+                <h3>The `develop` Branch</h3>
+                <p><strong>Definition:</strong> The <code>develop</code> branch is the primary integration branch for all new features. It reflects the "next release" version of the project, containing all completed and tested features that are not yet in production.</p>
+                <p><strong>Function:</strong> It serves as the single source for all feature development. All <code>feature</code> branches are created <strong>from</strong> <code>develop</code> and are merged <strong>back into</strong> <code>develop</code> when they are complete. This allows for continuous integration and testing of new code in a separate environment before it is ever considered for production.</p>
+            </div>
+
+            <div id="feature-explanation" class="explanation-card card-feature">
+                <h3>`feature/*` Branches</h3>
+                <p><strong>Definition:</strong> A <code>feature</code> branch is a temporary branch created for the sole purpose of developing a single, specific new feature. Its name should be descriptive (e.g., <code>feature/user-auth</code>, <code>feature/dark-mode</code>).</p>
+                <p><strong>Function:</strong> To <strong>isolate development work</strong>. By using a feature branch, a developer can work on a new feature without polluting the <code>develop</code> branch with unstable or unfinished code. This isolation allows multiple developers to work on different features simultaneously. When the feature is complete and tested, the branch is merged back into <code>develop</code>.</p>
+                <ul>
+                    <li><strong><code>feature/add-login</code>:</strong> In this simulation, this branch was completed and merged into <code>develop</code>, integrating its code.</li>
+                    <li><strong><code>feature/style-homepage</code>:</strong> This branch is still "in progress." Its code is isolated and has not yet been merged.</li>
+                </ul>
+            </div> 
+
+            <div id="hotfix-explanation" class="explanation-card card-hotfix">
+                <h3>`hotfix/*` Branches</h3>
+                <p><strong>Definition:</strong> A <code>hotfix</code> branch is a temporary, emergency branch used to fix a critical bug found in the production version (i.e., on the <code>main</code> branch).</p>
+                <p><strong>Function:</strong> To provide a fast, isolated fix for production without disrupting the workflow on the <code>develop</code> branch. It is created directly <strong>from</strong> <code>main</code>. Once the bug is fixed, the <code>hotfix</code> branch is merged <strong>back into both</strong> <code>main</code> (to fix production immediately) and <code>develop</code> (to ensure the bug fix is included in the next release and not overwritten).</p>
+            </div>
+        </section>
+    </div>
+    <script src="app.js"></script>
+    <script src="animations.js"></script>
+
+    <div id="modal-overlay"></div>
+    <div id="animation-preview">
+        <div id="preview-text-container"></div>
+        <div id="preview-svg-container">
+            <svg id="preview-svg"></svg>
+        </div>
+    </div>
+    </body>
+</html>

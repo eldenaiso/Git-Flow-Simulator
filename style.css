@@ -1,0 +1,276 @@
+/* --- Global Styles & Typography --- */
+body {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.6;
+    background-color: #eef2f7;
+    color: #333;
+    padding: 30px;
+    margin: 0;
+}
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: #2c3e50;
+}
+h1 { font-size: 2.5em; margin-bottom: 0.5em; }
+h2 { font-size: 1.8em; border-bottom: 2px solid #aec6cf; padding-bottom: 10px; margin-top: 40px; margin-bottom: 25px; }
+h3 { font-size: 1.3em; color: #34495e; }
+code {
+    font-family: 'Roboto Mono', monospace;
+    background-color: #f0f4f8;
+    padding: 2px 5px;
+    border-radius: 4px;
+    color: #c0392b;
+    font-weight: 600;
+}
+
+/* --- Layout & Structure --- */
+.page-header {
+    padding: 20px 0;
+    margin-bottom: 30px;
+    background-color: #ffffff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border-radius: 10px;
+    position: relative;
+}
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+}
+.header-text {
+    text-align: center;
+}
+.university-logo {
+    position: absolute;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 80px;
+    height: auto;
+}
+.main-content-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+.panel {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 25px;
+}
+
+/* --- Control Panel (Aside) --- */
+#controls {
+    flex: 0 0 280px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+}
+.control-button {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    font-size: 1em;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    background-image: linear-gradient(45deg, #3D53C7 0%, #5E42AC 100%);
+    color: #ffffff;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.control-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(61, 83, 199, 0.5);
+}
+.control-button:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+}
+.reset-button {
+    background-image: linear-gradient(45deg, #e74c3c 0%, #c0392b 100%);
+}
+.reset-button:hover {
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.5);
+}
+
+/* --- Graph Area --- */
+#graph-area {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+.graph-container {
+    flex: 1;
+    min-height: 450px;
+    width: 100%;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    overflow: hidden;
+}
+#git-graph {
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Explanation Grid (Diagram-like) --- */
+.explanation-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+    margin-top: 30px;
+}
+.grid-title {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-bottom: 0;
+}
+.explanation-card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 5px solid;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    will-change: transform;
+}
+.card-main { border-left-color: #0366d6; }
+.card-develop { border-left-color: #28a745; }
+.card-feature { border-left-color: #f1e05a; }
+.card-hotfix { border-left-color: #d73a49; }
+
+/* --- D3 Git Graph Styles --- */
+.branch {
+    fill: none;
+    stroke-width: 4;
+    stroke-linecap: round;
+}
+.main-branch { stroke: #0366d6; }
+.develop-branch { stroke: #28a745; }
+.feature-login-branch { stroke: #f1e05a; }
+.feature-style-branch { stroke: #db61a2; }
+.hotfix-branch { stroke: #d73a49; }
+.merge-arrow {
+    fill: none;
+    stroke: #6a737d;
+    stroke-width: 2;
+    stroke-dasharray: 6 6;
+    marker-end: url(#arrowhead);
+}
+.branch-label {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 14px;
+    font-weight: 600;
+    fill: #495057;
+}
+#git-graph defs marker {
+    fill: #6a737d;
+}
+
+/* --- NUEVOS ESTILOS PARA MODAL Y ANIMACIONES --- */
+#modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 1000;
+    display: none; /* GSAP controlará esto */
+}
+
+/* ESTA SECCIÓN CAMBIÓ */
+#animation-preview {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* El CSS define el estado final */
+    width: 90%;
+    max-width: 1000px; /* Un poco más ancho para el texto */
+    height: 500px; /* Un poco más alto */
+    background: #fff;
+    border-radius: 10px;
+    z-index: 1001;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    
+    /* GSAP controlará esto */
+    display: none; 
+    visibility: hidden;
+    opacity: 0;
+
+    /* Nuevos estilos Flex */
+    padding: 0; /* Quitar padding para que los hijos controlen */
+    overflow: hidden; /* Ocultar desbordamiento */
+}
+
+#preview-text-container {
+    flex-basis: 40%;
+    padding: 30px;
+    overflow-y: auto; /* Scroll si el texto es muy largo */
+    background: #fdfdfd;
+    border-right: 1px solid #e0e0e0;
+}
+
+#preview-svg-container {
+    flex-basis: 60%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#preview-svg {
+    width: 100%;
+    height: 100%;
+}
+/* FIN DE SECCIÓN QUE CAMBIÓ */
+
+
+.gsap-load-hidden { opacity: 0; }
+.gsap-fade-up { opacity: 0; transform: translateY(20px); }
+
+.is-modal-active {
+    overflow: hidden;
+}
+.card-is-active {
+    opacity: 0 !important; /* Oculta la tarjeta original */
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 1200px) {
+    /* ... (sin cambios) ... */
+}
+@media (max-width: 768px) {
+    /* ... (sin cambios) ... */
+    
+    /* Ajuste para el modal en móvil */
+    #animation-preview {
+        flex-direction: column; /* Apilar texto y gráfico */
+        height: 90vh; /* Ocupar casi toda la pantalla */
+        width: 90vw;
+    }
+    #preview-text-container {
+        flex-basis: 40%; /* 40% del alto */
+        border-right: none;
+        border-bottom: 1px solid #e0e0e0;
+    }
+    #preview-svg-container {
+        flex-basis: 60%; /* 60% del alto */
+    }
+}
